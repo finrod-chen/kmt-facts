@@ -1,0 +1,11 @@
+位於 D:\BLOG\kmt-facts\_gen_og.ps1:73 字元:46
++ $chipNameFont  = [System.Drawing.Font]::new('Noto Sans TC', 22, [Syst ...
++                                              ~
+方法呼叫中遺失 ')'。
+位於 D:\BLOG\kmt-facts\_gen_og.ps1:73 字元:46
++ $chipNameFont  = [System.Drawing.Font]::new('Noto Sans TC', 22, [Syst ...
++                                              ~~~~
+運算式或陳述式中有未預期的 'Noto' 語彙基元。
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingEndParenthesisInMethodCall
+ 

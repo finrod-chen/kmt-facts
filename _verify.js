@@ -1,0 +1,13 @@
+const fs = require('fs');
+const c = fs.readFileSync('D:/BLOG/kmt-facts/index.html', 'utf-8');
+const h = c.substring(0, c.indexOf('</head>') + 7);
+const tags = h.match(/<(meta|link)[^>]*>/g) || [];
+console.log('FILE_SIZE=' + c.length);
+console.log('TAG_COUNT=' + tags.length);
+console.log('OG_COUNT=' + (h.match(/property="og:/g) || []).length);
+console.log('TWITTER_COUNT=' + (h.match(/name="twitter:/g) || []).length);
+console.log('HAS_FAVICON=' + h.includes('rel="icon"'));
+console.log('HAS_APPLE=' + h.includes('rel="apple-touch-icon"'));
+console.log('HAS_OGIMAGE_REF=' + h.includes('og-image.png'));
+console.log('---TAGS---');
+tags.forEach(t => console.log(t));

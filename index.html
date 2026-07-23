@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中國國民黨弊案紀錄 — 事實查核檔案</title>
+<meta name="description" content="以流傳網路的「國民黨貪汙一覽表」為底本，逐筆比對判決書、新聞報導與公開資料，對事件陳述進行查核與更正。">
+
+<!-- Open Graph (Facebook / LINE / Discord / Telegram / Slack) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中國國民黨弊案紀錄">
+<meta property="og:title" content="中國國民黨弊案紀錄 — 事實查核檔案">
+<meta property="og:description" content="以流傳網路的「國民黨貪汙一覽表」為底本，逐筆比對判決書、新聞報導與公開資料，對事件陳述進行查核與更正。">
+<meta property="og:url" content="https://kmt-facts.pages.dev">
+<meta property="og:image" content="https://kmt-facts.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="中國國民黨弊案紀錄 — 事實查核檔案">
+<meta property="og:locale" content="zh_TW">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@finrodchen">
+<meta name="twitter:creator" content="@finrodchen">
+<meta name="twitter:title" content="中國國民黨弊案紀錄 — 事實查核檔案">
+<meta name="twitter:description" content="以流傳網路的「國民黨貪汙一覽表」為底本，逐筆比對判決書、新聞報導與公開資料，對事件陳述進行查核與更正。">
+<meta name="twitter:image" content="https://kmt-facts.pages.dev/og-image.png">
+<meta name="twitter:image:alt" content="中國國民黨弊案紀錄 — 事實查核檔案">
+
+<!-- Icons -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     設計代號（tokens）
+     ========================================================= */
+  :root{
+    --paper:#EDEEE9;
+    --card:#FBFBF8;
+    --ink:#1C1F1B;
+    --muted:#6B6F68;
+    --rule:#D7D9D1;
+    --rule-strong:#BFC2B8;
+    --convicted:#A32C24;     /* 定讞 */
+    --trial:#9A6B00;         /* 審理中 */
+    --no_conviction:#00159a; /* 無判決定讞 */
+    --alleged:#566372;       /* 指控待查核 */
+    --stamp:#A32C24;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:"Roboto Mono","Noto Sans Mono",monospace;}
+
+  /* ---------- 頁首 ---------- */
+  header.masthead{
+    border-bottom:2px solid var(--ink);
+    background:var(--paper);
+  }
+  .masthead-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:32px 24px 22px;
+  }
+  .eyebrow{
+    font-family:"Roboto Mono",monospace;
+    font-size:12px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:"Noto Serif TC",serif;
+    font-weight:900;
+    font-size:clamp(30px,6vw,52px);
+    line-height:1.05;
+    letter-spacing:-.01em;
+    margin:0 0 12px;
+  }
+  .lede{
+    max-width:60ch;
+    font-size:16px;
+    color:#3a3e38;
+    margin:0;
+  }
+
+  /* ---------- 統計橫幅 ---------- */
+  .stats-bar{
+    max-width:var(--maxw);
+    margin:22px auto 0;
+    padding:0 24px;
+  }
+  .stats-inner{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .stat-chip{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 16px;
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    flex:1;
+    min-width:140px;
+  }
+  .stat-chip .stat-dot{
+    width:10px;height:10px;border-radius:50%;flex-shrink:0;
+  }
+  .stat-chip .stat-n{
+    font-family:"Roboto Mono",monospace;
+    font-size:22px;
+    font-weight:500;
+    line-height:1;
+  }
+  .stat-chip .stat-label{
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.3;
+  }
+
+  /* ---------- 工具列 ---------- */
+  .toolbar{
+    max-width:var(--maxw);
+    margin:26px auto 0;
+    padding:0 24px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .filters{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-family:"Roboto Mono",monospace;
+    font-size:13px;
+    border:1px solid var(--rule-strong);
+    background:transparent;
+    color:var(--ink);
+    padding:7px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip:hover{border-color:var(--ink);}
+  .chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle;}
+  .dot-c{background:var(--convicted);}
+  .dot-t{background:var(--trial);}
+  .dot-nc{background:var(--no_conviction);}
+  .dot-a{background:var(--alleged);}
+
+  .search{
+    flex:0 1 240px;
+  }
+  .search input{
+    width:100%;
+    font-family:"Noto Sans TC",sans-serif;
+    font-size:14px;
+    padding:9px 13px;
+    border:1px solid var(--rule-strong);
+    background:var(--card);
+    color:var(--ink);
+    border-radius:8px;
+  }
+  .search input:focus{outline:2px solid var(--ink);outline-offset:1px;}
+
+  .count{
+    max-width:var(--maxw);
+    margin:14px auto 0;
+    padding:0 24px;
+    font-family:"Roboto Mono",monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    letter-spacing:.04em;
+  }
+
+  /* ---------- 卡片網格 ---------- */
+  .grid{
+    max-width:var(--maxw);
+    margin:18px auto 60px;
+    padding:0 24px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+    gap:18px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-top:3px solid var(--alleged);
+    padding:20px 20px 16px;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+  .card[data-status="convicted"]{border-top-color:var(--convicted);}
+  .card[data-status="trial"]{border-top-color:var(--trial);}
+  .card[data-status="no_conviction"]{border-top-color:var(--no_conviction);}
+  .card[data-status="alleged"]{border-top-color:var(--alleged);}
+
+  .card-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:10px;
+  }
+  .filenum{
+    font-family:"Roboto Mono",monospace;
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:.08em;
+  }
+  .status{
+    font-family:"Roboto Mono",monospace;
+    font-size:11.5px;
+    font-weight:500;
+    letter-spacing:.05em;
+    padding:4px 9px;
+    border-radius:4px;
+    white-space:nowrap;
+    border:1px solid;
+  }
+  .status.convicted{color:var(--convicted);border-color:var(--convicted);background:rgba(163,44,36,.06);}
+  .status.trial{color:var(--trial);border-color:var(--trial);background:rgba(154,107,0,.07);}
+  .status.no_conviction{color:var(--no_conviction);border-color:var(--no_conviction);background:rgba(0,21,154,.06);}
+  .status.alleged{color:var(--alleged);border-color:var(--alleged);background:rgba(86,99,114,.06);}
+
+  .name{
+    font-family:"Noto Serif TC",serif;
+    font-weight:700;
+    font-size:26px;
+    line-height:1.15;
+    margin:2px 0 4px;
+  }
+  .role{
+    font-size:13.5px;
+    color:var(--muted);
+    margin:0 0 12px;
+  }
+  .summary{
+    font-size:14.5px;
+    color:#33372f;
+    margin:0 0 16px;
+    flex:1;
+  }
+
+  /* ---------- 來源欄（留白）---------- */
+  .source{
+    border-top:1px dashed var(--rule-strong);
+    padding-top:11px;
+    margin-top:auto;
+  }
+  .source-label{
+    font-family:"Roboto Mono",monospace;
+    font-size:10.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 5px;
+  }
+  .source a{
+    color:var(--ink);
+    font-size:13.5px;
+    word-break:break-all;
+  }
+  .source .pending{
+    font-family:"Roboto Mono",monospace;
+    font-size:12px;
+    color:var(--muted);
+    font-style:italic;
+  }
+
+  .source a.real{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    color:#1B4D8F;
+    font-weight:500;
+    font-size:13.5px;
+    text-decoration:underline;
+    text-underline-offset:2px;
+    word-break:normal;
+  }
+  .source a.real:hover{text-decoration:none;}
+  .source a.real:focus-visible{outline:2px solid #1B4D8F;outline-offset:2px;border-radius:2px;}
+
+  /* ---------- 頁尾 ---------- */
+  footer{
+    border-top:2px solid var(--ink);
+    background:var(--paper);
+  }
+  .footer-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:24px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .footer-inner code{
+    font-family:"Roboto Mono",monospace;
+    background:#e2e3dd;
+    padding:1px 5px;
+    border-radius:3px;
+    color:var(--ink);
+  }
+  .empty{
+    grid-column:1/-1;
+    text-align:center;
+    color:var(--muted);
+    padding:40px 0;
+    font-family:"Roboto Mono",monospace;
+  }
+
+  @media (max-width:640px){
+    .toolbar{flex-direction:column;align-items:stretch;}
+    .search{flex:1 1 auto;}
+    .grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="eyebrow">公開監督檔案 · PUBLIC ACCOUNTABILITY LEDGER</p>
+    <h1>中國國民黨弊案查核紀錄</h1>
+    <p class="lede">以流傳網路的「國民黨貪汙一覽表」為底本，逐筆比對判決書、新聞報導與公開資料，對事件陳述進行查核與更正。</p>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stats-inner" id="statsBar">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="filters" role="group" aria-label="依狀態篩選">
+    <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+    <button class="chip" data-filter="convicted" aria-pressed="false"><span class="dot dot-c"></span>判刑定讞</button>
+    <button class="chip" data-filter="trial" aria-pressed="false"><span class="dot dot-t"></span>審理中</button>
+	<button class="chip" data-filter="no_conviction" aria-pressed="false"><span class="dot dot-nc"></span>無判決定讞</button>
+    <button class="chip" data-filter="alleged" aria-pressed="false"><span class="dot dot-a"></span>指控待查核</button>
+  </div>
+  <div class="search">
+    <input type="search" id="searchBox" placeholder="搜尋姓名或關鍵字…" aria-label="搜尋">
+  </div>
+</div>
+
+<p class="count" id="count"></p>
+
+<main class="grid" id="grid" aria-live="polite"></main>
+
+<footer>
+  <div class="footer-inner">
+    資料來源：以網路流傳之「國民黨貪汙一覽表」為底本，查核引用中央社、自由時報、聯合新聞網、中時、公視新聞、維基百科等公開資料。<br>
+    部分 1990 年代舊案因無電子化新聞存檔，標注「查核資料不足」。本頁為公民研究整理，不代表任何政治立場，歡迎提供更正補充。
+  </div>
+</footer>
+
+<script>
+const DATA = [
+  {name:"廖福本", role:"前立法委員", status:"convicted", verified:true, summary:"立委任內偽造奇美電子股票，依偽造有價證券、偽造文書等罪起訴，最高法院判6年定讞；2009年入獄，2012年病逝台大醫院。", source:"https://zh.wikipedia.org/zh/%E5%BB%96%E7%A6%8F%E6%9C%AC"},
+  {name:"王世雄", role:"前立委／尖美百貨董事長", status:"alleged", verified:true, summary:"2000年（民89）間任董事長，明知公司無力償債仍進貨辦促銷，惡意積欠廠商1億5千多萬元；此為倒帳欠款糾紛，非貪污類案件；查無刑事定讞起訴報導，查核資料不足。", source:""},
+  {name:"王令麟", role:"前不分區立委／東森集團總裁", status:"convicted", verified:true, summary:"因力霸東森掏空案（320億以上），2013/8/14最高法院判3年10月定讞入獄，2015年假釋出獄。", source:"https://zh.wikipedia.org/zh-tw/%E7%8E%8B%E4%BB%A4%E9%BA%9F"},
+  {name:"王滔夫", role:"前台南市立委", status:"alleged", verified:true, summary:"涉立委選舉買票賄選；主流新聞資料庫查無此案可靠報導，查核資料不足，無法確認判決結果。", source:""},
+  {name:"王水彰", role:"前金門縣議會議長", status:"convicted", verified:true, summary:"1994年金門縣第一屆正副議長選舉賄選案，因投票行賄罪，更三審後2003年3月最高法院駁回上訴定讞，判1年2月、褫奪公權2年；同案共10名涉案議員均有罪。", source:"https://www.kmdn.gov.tw/1117/1271/1272/112506/"},
+  {name:"王素筠", role:"何智輝之妻（曾任立委）", status:"no_conviction", verified:true, summary:"曾任國民黨立委，後嫁何智輝；2004年與丈夫同遭起訴（涉久俊工商園區超貸4.5億、銅鑼弊案）；案發後先行潛逃中國，與女兒定居中國，仍在通緝中，從未定讞入監。", source:"https://zh.wikipedia.org/zh-tw/%E4%BD%95%E6%99%BA%E8%BC%9D"},
+  {name:"王銘信", role:"前仁德鄉農會總幹事", status:"alleged", verified:true, summary:"任內涉利用農會會員名義借貸6千多萬元，逾期未還；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"王翔鐘", role:"基隆市議員", status:"alleged", verified:true, summary:"涉許財利尋求連任議長賄選案；查無相關判決報導，查核資料不足。", source:""},
+  {name:"王天競", role:"前高雄市立委", status:"convicted", verified:true, summary:"2001年競選立委期間在高雄市三民區及左營區分別舉辦1200桌、940桌「感恩」餐會免費招待選民，高雄高分院判10月、褫奪公權2年，最高法院2006/5/26駁回上訴定讞，同年6月底入監服刑，檢舉人獲千萬獎金。", source:"https://news.ltn.com.tw/news/focus/paper/91737"},
+  {name:"白鴻森", role:"前彰化縣議長", status:"convicted", verified:true, summary:"任議長期間喝花酒報公帳89萬元，依貪污治罪條例詐取財物罪判4年定讞（2009/4/2），入獄服刑。", source:"https://www.epochtimes.com/b5/9/4/2/n2483115.htm"},
+  {name:"白鷹傑", role:"前嘉義縣大埔鄉農會總幹事", status:"convicted", verified:true, summary:"1994-95年間配合前嘉義縣議長蕭登標以9名人頭贊助會員各貸900萬元，共超貸8100萬元；大埔農會因此虧損被竹崎農會合併；白鷹傑等5人依背信罪判刑確定，民事另判賠4751萬元。", source:"https://news.ltn.com.tw/news/local/paper/265134"},
+  {name:"朱安雄", role:"前高雄市議長", status:"convicted", verified:true, summary:"高雄市議長選舉買票/行賄案，2003、2006年分別判1年10月、3年6月定讞後潛逃海外通緝。（安鋒掏空案8年6月定讞者為其妻吳德美）", source:"https://news.ltn.com.tw/news/local/paper/84979"},
+  {name:"朱婉清", role:"前中央廣播電台董事長", status:"no_conviction", verified:true, summary:"任央廣（中央廣播電台）董事長期間侵占公款1600多萬元；2000年棄保潛逃美國；追訴時效12年6月於2013年屆滿，法院判免訴，從未判刑定讞。", source:"https://www.storm.mg/article/209858"},
+  {name:"朱英龍", role:"嘉隆實業老闆", status:"alleged", verified:true, summary:"1992年板橋成衣廠藉口赴外投資關廠，惡意拒付資遣費；此為勞資糾紛，非貪污政治案件；查無刑事定讞報導，查核資料不足。", source:""},
+  {name:"吳俊立", role:"前台東縣議長／縣長", status:"convicted", verified:true, summary:"小型工程及社團補助款貪污案2015年最高法院判無罪確定。另賄選案（2005縣長選舉買票），2012年最高法院判2年定讞、褫奪公權6年。", source:"https://news.ltn.com.tw/news/society/breakingnews/1245927"},
+  {name:"吳健保", role:"前台南縣議長", status:"convicted", verified:true, summary:"盜採曾文溪砂石不法獲利逾2億元，2019年判3年定讞；另職棒假球案詐欺罪定讞；兩案合併執行10年（2020/4確定）。", source:"https://www.chinatimes.com/realtimenews/20240513001817-260402"},
+  {name:"吳春雄", role:"前立委", status:"alleged", verified:true, summary:"涉竊佔國有土地於高雄縣田寮鄉興建高爾夫球場；主流新聞資料庫查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"吳振寰", role:"前桃園縣議會議長", status:"convicted", verified:true, summary:"經營賭博性電玩（環亞遊樂場幕後股東），依賭博罪判10個月確定，議員職務遭省府註銷；跑路成通緝犯，1997年2月被捕到案。另1994年議長選舉賄選案，與許振澐兩陣營共54人被起訴。", source:"https://news.cts.com.tw/cts/general/199702/199702020001048.html"},
+  {name:"吳清吉（中和）", role:"前中和市民代表", status:"alleged", verified:true, summary:"涉透過里長為候選人江上清買票；注意：2018年同名的高雄市桃源區代表吳清吉亦涉賄選，但為不同人。查無中和市代吳清吉相關判決報導，查核資料不足。", source:""},
+  {name:"吳宗憲", role:"前彰化縣員林鎮長", status:"convicted", verified:true, summary:"任內辦理81件公共工程收回扣共1600多萬元，更審後判17年。", source:"https://www.chinatimes.com/newspapers/20171010000195-260118"},
+  {name:"張榮味", role:"前雲林縣長", status:"convicted", verified:true, summary:"林內鄉焚化廠索賄3000萬，2018/7/4最高法院判8年定讞，2021年假釋出獄；另妨害投票案判1年定讞。", source:"https://www.cna.com.tw/news/asoc/202106020263.aspx"},
+  {name:"張朝權", role:"前彰化副縣長", status:"no_conviction", verified:true, summary:"2000年總統大選涉嫌替連戰買票，案發後潛逃美加；追訴時效12年6個月於2012年9月屆滿，依法以不起訴處分，從未判刑定讞。", source:"https://news.tvbs.com.tw/local/32270"},
+  {name:"張文儀", role:"前台中縣立委", status:"convicted", verified:true, summary:"任順大裕董事長期間配合廣三集團曾正仁炒股、掏空公司92.8億元；偽造文書案2004年判1年定讞，潛逃澳門後押返；炒股掏空主案2009年最高法院依違反證交法判6年、褫奪公權3年定讞，入監服刑後假釋。2022年6月15日因多重器官衰竭去世。", source:"https://news.ltn.com.tw/news/politics/paper/323656"},
+  {name:"張萬利", role:"前景文集團董事長", status:"no_conviction", verified:true, summary:"台灣司法史上最大教育貪瀆弊案：涉掏空景文校產逾10億、非法吸金逾百億；2000年案發後偕妻潛逃海外（傳加拿大/越南），通緝至今，名列調查局十大外逃罪犯，本人從未判刑定讞。民事判賠景文7.6億及1.96億。其家人多名判刑定讞，前教育部長楊朝祥等20人因檢察官逾期上訴而無罪確定。", source:"https://time.udn.com/udntime/story/122833/8673094"},
+  {name:"張清堂", role:"前台中縣議長", status:"convicted", verified:true, summary:"擔任台中縣副議長時（1999-2000）與議長顏清標喝花酒報公帳1800多萬元，2012/11/28最高法院判3年6月定讞，褫奪公權3年，2012/12/22入獄。", source:"https://zh.wikipedia.org/zh-tw/%E5%BC%B5%E6%B8%85%E5%A0%82"},
+  {name:"張宗璽", role:"前台灣櫻花集團創辦人", status:"no_conviction", verified:true, summary:"1998年涉以假買賣虛增台灣櫻花業績、掏空櫻花建設8000多萬元；2005年一審違反證交法（內線交易）判1年2月、另背信案判2年6月，皆可上訴；最終定讞結果查核不足，但報導顯示事後以「階下囚」身分服刑。2013年由兒子張永杰接班。", source:"https://news.ltn.com.tw/news/local/paper/50746"},
+  {name:"張明雄", role:"前立法委員", status:"no_conviction", verified:true, summary:"被控2001年間收受當舖業者賄款，協助推動業者版《當舖業管理法》；台北地檢署歷經多次調查，2015年以罪證不足做出不起訴處分，從未定讞。", source:"https://www.chinatimes.com/realtimenews/20150721003510-260402"},
+  {name:"張錦捷", role:"前嘉義市議員", status:"alleged", verified:true, summary:"涉暴力討債；此非貪污政治案件，且查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"張德榮", role:"前台中市議員", status:"alleged", verified:true, summary:"涉競選期間買票；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"張豐奇", role:"前大雅鄉長", status:"alleged", verified:true, summary:"涉與前縣議員張愛卻等人勾結包商收取工程回扣；主流新聞資料庫查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"張美瑤", role:"前鳥松鄉長", status:"convicted", verified:true, summary:"涉第10屆高雄縣正副議長選舉賄選（時任縣議員），纏訟9年後最高法院判6月、褫奪公權3年定讞（2003），創下高雄縣首次同時兩位鄉鎮長解職紀錄。", source:"https://news.cts.com.tw/cts/general/200305/200305300108501.html"},
+  {name:"劉松藩", role:"前立法院長", status:"convicted", verified:true, summary:"廣三集團向台中商銀超貸15億案居中牽線、收佣1.5億，2004/9/7依背信罪判4年定讞；隨即潛逃美國，2016年病逝。", source:"https://news.ltn.com.tw/news/politics/paper/1059842"},
+  {name:"劉文雄", role:"前立委", status:"alleged", verified:true, summary:"涉勾串彰化銀行信義分行經理於抵押鑑定表不實登載，以土地貸款8億餘元；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"劉冠軍", role:"前國安局出納組上校", status:"no_conviction", verified:true, summary:"侵占國安「奉天專案」經費孳息約1.9億元，2000年偷渡逃往中國；追訴時效於2025年4月屆滿，最高法院判「免訴」確定，從未判刑定讞。", source:"https://udn.com/news/story/7321/9433497"},
+  {name:"劉泰英", role:"前國民黨投管會主委", status:"convicted", verified:true, summary:"涉新瑞都衍生背信、中華開發違反銀行法、國安密帳等多案，分別判刑定讞，數案合併執行8年2月。", source:"https://www.chinatimes.com/realtimenews/20160118002669-260402"},
+  {name:"郭華宗", role:"前台南市議員", status:"no_conviction", verified:true, summary:"有殺人未遂、重傷害、偽造文書等多項前科；1997年9月治平專案遭逮捕，以涉包攬台南科學工業園區砂石土方等罪嫌移送綠島羈押；查無此後判刑定讞記錄。（清單說「前省議員」有誤，實為台南市議員）", source:"https://news.cts.com.tw/cts/general/199709/199709030007697.html"},
+  {name:"郭廷才", role:"前屏東縣立委", status:"convicted", verified:true, summary:"公二十公園地弊案2008/4最高法院判7年2個月定讞、東港信合社掏空案2008/10判7年半定讞，合併執行14年8月；2005潛逃中國，2010年廣東被逮押返服刑。", source:"https://news.ltn.com.tw/news/society/paper/446953"},
+  {name:"郭晏生", role:"前台中市議會議長", status:"convicted", verified:true, summary:"1994年競選議長買票賄選，判刑2年3個月定讞；因未到案，2007年發佈通緝，2010年3月被捕入獄服刑。", source:"https://news.ltn.com.tw/news/politics/paper/376858"},
+  {name:"郭春貴", role:"前內門鄉農會總幹事", status:"alleged", verified:true, summary:"買賣土地涉偽造文書；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"伍新財", role:"前南投縣議員", status:"alleged", verified:true, summary:"涉為立委候選人林春德助選賄選；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"伍澤元", role:"前屏東縣長", status:"convicted", verified:true, summary:"四汴頭抽水站案收賄600萬判15年、八里污水廠案圖利廠商16億判12年，分別定讞；2001年棄保潛逃中國，2008年病逝上海。", source:"https://zh.wikipedia.org/zh-tw/%E4%BC%8D%E6%BE%A4%E5%85%83"},
+  {name:"涂銓勝", role:"前員林鎮代副主席", status:"no_conviction", verified:true, summary:"彰化縣員林鎮代會副主席涂銓勝，多次將私人聚餐費用虛報公帳，依貪污罪嫌提起公訴，涂銓勝具體求刑10年，無法確認是否定讞。", source:"https://news.ltn.com.tw/news/local/paper/73053"},
+  {name:"何智輝", role:"前立委／苗栗縣長", status:"convicted", verified:true, summary:"銅鑼科學園區徵地弊案，更審期間行賄高院法官，2016/12/21最高法院判13年定讞、追繳5209萬；案發後潛逃中國通緝至今。", source:"https://news.ltn.com.tw/news/society/breakingnews/1924326"},
+  {name:"何聖隆", role:"前基隆市立委", status:"alleged", verified:true, summary:"涉基隆市議會第13屆議長選舉賄選；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"何信軍", role:"前花蓮縣萬榮鄉長", status:"alleged", verified:true, summary:"涉鄉立圖書館自動化工程發包圖利廠商；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"林炳坤", role:"前澎湖縣立委", status:"no_conviction", verified:true, summary:"1993年因涉中油廢水處理工程弊案被起訴收押，1994年交保；案件最終以無罪結案，並未定罪。後連任5屆立委至2008年。", source:"https://zh.wikipedia.org/zh-tw/%E6%9E%97%E7%82%B3%E5%9D%A4"},
+  {name:"林昭賢", role:"前教育部常務次長", status:"no_conviction", verified:true, summary:"景文弊案一審被判12年，但二審高院改判無罪，最高法院駁回檢方上訴，無罪確定。", source:"https://news.ltn.com.tw/news/local/paper/108993"},
+  {name:"林敏霖", role:"前台中縣議會議長", status:"no_conviction", verified:true, summary:"涉勾結大里、神岡、龍井三家農會以人頭超貸近20億元，台中地院一審依共同背信罪判4年2月；上訴最終結果查核不足，無法確認是否定讞。", source:"https://news.ltn.com.tw/news/local/paper/32494"},
+  {name:"林明義", role:"前雲林縣立委", status:"no_conviction", verified:true, summary:"涉展雲公司掏空案，查核資料不足；林明義已於2007年6月因肝癌病逝。", source:"https://zh.wikipedia.org/zh-tw/%E6%9E%97%E6%98%8E%E7%BE%A9"},
+  {name:"林進春", role:"前彰化縣立委", status:"convicted", verified:true, summary:"中國貨櫃公司掏空案違反證交法判2年半定讞（2012）；另為兒子買票賄選案判4年2月定讞（2014）。兩案均確定。", source:"https://www.chinatimes.com/realtimenews/20140108006454-260402"},
+  {name:"林榮星", role:"前宜蘭縣議長", status:"convicted", verified:true, summary:"1994年宜蘭縣正副議長賄選，更六審後妨害投票罪定讞(2004)，判1年4月、褫奪公權2年，2005年假釋出獄。", source:"https://www.epochtimes.com/b5/5/7/25/n997224.htm"},
+  {name:"林春德", role:"前山地原住民立委", status:"no_conviction", verified:true, summary:"2008年立委選舉涉嫌大規模賄選（花蓮萬榮鄉），花蓮地檢署偵結起訴林春德，移由南投地方法院併案，檢察官具體求刑7年；此為起訴階段，最終判決結果查核不足，未能確認是否定讞。", source:"https://news.ltn.com.tw/news/politics/paper/191536"},
+  {name:"林源山", role:"前立委", status:"alleged", verified:true, summary:"涉偽造常發公司董事會議事紀錄，擅自讓渡兩名股東股權；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"林正二", role:"前平地原住民立委（親民黨）", status:"convicted", verified:true, summary:"2007年立委競選宴請選民，2013年最高法院依賄選判1年8月定讞，解除立委職務（生涯第二次當選無效）。另涉多起工程回扣貪污案（綁標收取25%回扣得826萬等），合計判73年8月、應執行14年；2020年通知入監前棄保潛逃中國，2021年通緝，2023年初病逝中國。", source:"https://udn.com/news/story/6656/7985069"},
+  {name:"林淵熙", role:"前省議員", status:"alleged", verified:true, summary:"涉屏東縣鹽埔鄉農會超貸案；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"林隆登", role:"前豐原市農會總幹事", status:"alleged", verified:true, summary:"涉違規給予豐臣建設超額貸款，致農會巨額損失；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"林汝州", role:"前台中市議員", status:"no_conviction", verified:true, summary:"2014年九合一選舉因樁腳賄選，被法院判當選無效確定，由民進黨劉淑蘭遞補（造成市議會藍綠席次平手）；刑事部分檢察官未對其提起賄選公訴，無刑事定罪記錄。", source:"https://www.peoplemedia.tw/news/157f77eb-ae99-4538-9c06-35f859aaa11a"},
+  {name:"林南生", role:"前台南市立委", status:"no_conviction", verified:true, summary:"超貸台灣銀行、偽造文書等指控，係1997年台南市長選舉期間對手陳榮盛的選戰指控；維基百科無起訴或定讞記錄，查核資料不足。", source:"https://zh.wikipedia.org/zh-tw/%E6%9E%97%E5%8D%97%E7%94%9F"},
+  {name:"許振澐", role:"前桃園縣議會議長", status:"convicted", verified:true, summary:"1994年議長賄選，2003年最高法院三審定讞，判2年、褫奪公權3年；逃亡多年後2008年落網執行。", source:"https://news.ltn.com.tw/news/society/paper/268075"},
+  {name:"許財利", role:"前基隆市長", status:"no_conviction", verified:true, summary:"公車處購地弊案一審判7年，但高等法院更五審判公訴不受理確定；2007年病逝，從未入監服刑。", source:"https://zh.wikipedia.org/wiki/%E8%A8%B1%E8%B2%A1%E5%88%A9"},
+  {name:"許順益", role:"前東石鄉蔦松村村長", status:"alleged", verified:true, summary:"涉賄選；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"施治明", role:"前台南市長", status:"convicted", verified:true, summary:"任內核發巧園建設納骨塔建照時收賄2000萬，最高法院駁回上訴判8年6月定讞(2005)；2011年假釋出獄。", source:"https://news.ltn.com.tw/news/society/paper/24373"},
+  {name:"陳政忠", role:"前台北市議員（10連霸）", status:"convicted", verified:true, summary:"宏福建設掏空炒股案（不法所得60餘億）纏訟23年，歷經4度更審（更三審曾改判無罪），2024/7/17最高法院依操縱股價罪判4年、公開說明書虛偽記載罪判2年定讞；同年8月發監執行，議員解職。", source:"https://news.ltn.com.tw/news/politics/breakingnews/4739716"},
+  {name:"陳由豪", role:"前東帝士集團總裁", status:"no_conviction", verified:true, summary:"涉多起掏空案（東華、東展、東鼎等），2002年潛逃中國；各案追訴時效陸續期滿（2009—2016），無判刑定讞記錄；已取得中國籍，台灣戶籍遭撤銷，仍被通緝。", source:"https://tw.news.yahoo.com/%E6%9D%B1%E5%B8%9D%E5%A3%AB%E7%B8%BD%E8%A3%81-%E9%99%B3%E7%94%B1%E8%B1%AA%E5%82%B5%E7%95%99700%E5%84%84%E6%B6%89%E5%A4%9A%E8%B5%B7%E5%BC%8A%E6%A1%88-%E6%BD%9B%E9%80%83%E4%B8%AD%E5%9C%8B23%E5%B9%B4-111000196.html"},
+  {name:"楊文欣", role:"前台中縣立委", status:"no_conviction", verified:true, summary:"涉台中市黎明自辦市地重劃弊案（獵地案），虛增468名人頭地主、謀取61億以上不法利益；一審判5年6月（2021），二審改判4年10月（2023）；2025年2月25日因癌症去世，全案因被告死亡終止審判，未定讞。", source:"https://news.ltn.com.tw/news/Taichung/breakingnews/4962024"},
+  {name:"黃哲諒", role:"屏東縣國代", status:"alleged", verified:true, summary:"涉板橋四汴頭抽水站弊案偽證罪；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"馮滬祥", role:"前台北市立委", status:"convicted", verified:true, summary:"2004年性侵菲傭，DNA比對相符；官司纏訟12年歷經8次更審，2016/10最高法院判強制性交罪3年4月定讞，同年底入監，服刑80多天後保外就醫。", source:"https://news.ltn.com.tw/news/society/breakingnews/2544015"},
+  {name:"鄭太吉", role:"前屏東縣議長", status:"convicted", verified:true, summary:"1994年因賭場糾紛率眾槍殺友人鍾源峰，2000/7/14最高法院判死刑定讞，同年8/2槍決；為台灣首位因刑案被槍決的地方議長。", source:"https://zh.wikipedia.org/zh-tw/%E9%84%AD%E5%A4%AA%E5%90%89"},
+  {name:"曾正仁", role:"前廣三集團總裁", status:"convicted", verified:true, summary:"三大弊案分別定讞：台中商銀超貸75億（2004判11年）、順大裕違約交割84億（2007判8年）、炒作順大裕股票（2014判7年），累計合併執行20年；潛逃中國，通緝至2046年。", source:"https://tw.stock.yahoo.com/news/%E6%9B%BE%E6%AD%A3%E4%BB%81%E5%BB%A3%E4%B8%89%E6%A1%88%E5%85%A8%E5%AE%9A%E8%AE%9E-%E5%88%A4%E5%88%9820%E5%B9%B4%E9%80%83%E5%88%B086%E6%AD%B2%E5%85%8D%E8%A2%AB%E9%97%9C-064124210.html"},
+  {name:"梁柏薰", role:"前新偕中建設董事長", status:"convicted", verified:true, summary:"任華僑銀行副董事長期間以人頭帳戶超貸、冒貸53億，纏訟7年後三審定讞判1年2月（偽造文書、背信）；2003年潛逃中國，2006年返台投案，多案合計服刑（曾判3年8月），2013年假釋出獄。曾爆料陳哲男司法黃牛案。", source:"https://news.tvbs.com.tw/life/369998"},
+  {name:"粘仲仁", role:"彰化縣副議長", status:"no_conviction", verified:true, summary:"「砂石教父」，涉殺人、貪污、恐嚇等多案；1996年治平專案入獄綠島，藉保外就醫逃往中國；2001年4月在廈門逃避公安追捕時車禍死亡，生前無案定讞。", source:"https://news.ltn.com.tw/news/focus/paper/7769"},
+  {name:"簡金卿", role:"前立法委員", status:"alleged", verified:true, summary:"涉要求省屬行庫購買梁柏薰房舍，台中地檢署依貪污罪起訴；查無最終定讞報導，案件後續結果查核不足。", source:""},
+  {name:"黃枝成", role:"花蓮市代會主席", status:"alleged", verified:true, summary:"涉透過地下匯兌替詐騙集團洗錢2.4億餘元；主流新聞資料庫查無此案可靠報導，查核資料不足，無法確認判決結果。", source:""},
+  {name:"黃清漢", role:"前屏東市長", status:"no_conviction", verified:true, summary:"涉多起公共工程舞弊（圍標），1997年7月屏東地院一審判13年、褫奪公權10年（收回扣部分罪證不足無罪）；上訴後最終結果查核不足，無法確認是否定讞。", source:"https://news.cts.com.tw/cts/general/199707/199707140005766.html"},
+  {name:"盧逸峰", role:"前省議員", status:"alleged", verified:true, summary:"涉於友人公司掛名董事，向台銀超額貸款致呆帳3.8億餘元；查無相關起訴或判決報導，查核資料不足。", source:""},
+  {name:"傅崐萁", role:"花蓮縣立委", status:"convicted", verified:true, summary:"立委任內炒作合機電纜股票，2018/9/12判刑8月定讞並入獄；另凱聚等股票案2020/5/14判2年10月定讞。", source:"https://www.cna.com.tw/news/firstnews/201809125006.aspx"},
+  {name:"林益世", role:"前立委／行政院前秘書長", status:"trial", verified:true, summary:"中聯廢爐渣案被控收賄6300萬；財產來源不明罪2年已定讞（2018），主案收賄部分歷經多次更審，至2026年仍未定讞，持續限制出境。", source:"https://www.cna.com.tw/news/asoc/202403060148.aspx"},
+  {name:"賴素如", role:"前台北市議員", status:"convicted", verified:true, summary:"雙子星開發案任市議員期間護航廠商、收賄100萬，更一審判7年6月、褫奪公權4年；2020/12/23最高法院駁回上訴定讞。", source:"https://www.cna.com.tw/news/firstnews/202012230107.aspx"},
+  {name:"李朝卿", role:"前南投縣長", status:"convicted", verified:true, summary:"任內利用風災重建等工程收回扣，涉111罪；17罪先定讞，其餘合併81罪各判5年6月至6年6月，累計逾450年；2024/8/12最高法院駁回上訴定讞。", source:"https://www.cna.com.tw/news/asoc/202408120293.aspx"},
+  {name:"冉齡軒", role:"前台中市議員", status:"trial", verified:true, summary:"涉詐領助理費148萬（人頭助理、低薪高報，部分挪用供養師父、辦法事）；一審判4年（2023），二審台中高分院維持4年、褫奪公權3年（2025/4），冉堅稱無辜已上訴最高法院，尚未定讞。", source:"https://news.ltn.com.tw/news/Taichung/breakingnews/5019633"}
+];
+
+/* ============================================================= */
+const STATUS_META = {
+  convicted:{label:"判刑定讞", cls:"convicted"},
+  trial:    {label:"審理中",   cls:"trial"},
+  no_conviction:{label:"無判決定讞",   cls:"no_conviction"},
+  alleged:  {label:"指控待查核", cls:"alleged"}
+};
+
+const grid = document.getElementById('grid');
+const countEl = document.getElementById('count');
+const searchBox = document.getElementById('searchBox');
+let activeFilter = 'all';
+let query = '';
+
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function sourceHTML(src){
+  const raw = (src || '').trim();
+  if(!raw){
+    return `<span class="pending">查核資料不足，未能找到可靠新聞或判決來源</span>`;
+  }
+  // 只放行 http(s) / mailto，避免 javascript: 等危險 protocol
+  if(!/^(https?:\/\/|mailto:)/i.test(raw)){
+    return `<span class="pending">查核資料不足，連結格式異常</span>`;
+  }
+  return `<a class="real" href="${esc(raw)}" target="_blank" rel="noopener noreferrer">事實查核連結 <span aria-hidden="true">↗</span></a>`;
+}
+
+function buildStats(){
+  const total = DATA.length;
+  const convicted = DATA.filter(d=>d.status==='convicted').length;
+  const trial = DATA.filter(d=>d.status==='trial').length;
+  const no_conviction = DATA.filter(d=>d.status==='no_conviction').length;
+  const alleged = DATA.filter(d=>d.status==='alleged').length;
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat-chip">
+      <span class="stat-dot" style="background:var(--ink)"></span>
+      <span class="stat-n">${total}</span>
+      <span class="stat-label">筆紀錄<br>全數查核</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-dot" style="background:var(--convicted)"></span>
+      <span class="stat-n">${convicted}</span>
+      <span class="stat-label">筆判刑<br>定讞確認</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-dot" style="background:var(--trial)"></span>
+      <span class="stat-n">${trial}</span>
+      <span class="stat-label">筆案件<br>審理中</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-dot" style="background:var(--no_conviction)"></span>
+      <span class="stat-n">${no_conviction}</span>
+      <span class="stat-label">筆指控<br>無判決定讞</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-dot" style="background:var(--alleged)"></span>
+      <span class="stat-n">${alleged}</span>
+      <span class="stat-label">筆紀錄<br>待查核</span>
+    </div>
+  `;
+}
+
+function render(){
+  const list = DATA.filter(d=>{
+    const okStatus = activeFilter==='all' || d.status===activeFilter;
+    const okQuery = !query || (d.name+d.role+d.summary).toLowerCase().includes(query);
+    return okStatus && okQuery;
+  });
+
+  countEl.textContent = `顯示 ${list.length} / ${DATA.length} 筆`;
+
+  if(list.length===0){
+    grid.innerHTML = `<div class="empty" role="status">查無符合條件的項目</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map((d,i)=>{
+    const meta = STATUS_META[d.status] || STATUS_META.alleged;
+    const num = String(DATA.indexOf(d)+1).padStart(3,'0');
+    return `
+      <article class="card" data-status="${d.status}">
+        <div class="card-head">
+          <span class="filenum">檔號 ${num}</span>
+          <span class="status ${meta.cls}">${meta.label}</span>
+        </div>
+        <h2 class="name">${esc(d.name)}</h2>
+        <p class="role">${esc(d.role)}</p>
+        <p class="summary">${esc(d.summary)}</p>
+        <div class="source">
+          <p class="source-label">來源 / 事實查核</p>
+          ${sourceHTML(d.source)}
+        </div>
+      </article>`;
+  }).join('');
+}
+
+document.querySelectorAll('.chip').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed', b===btn?'true':'false'));
+    render();
+  });
+});
+
+searchBox.addEventListener('input',e=>{
+  query = e.target.value.trim().toLowerCase();
+  render();
+});
+
+buildStats();
+render();
+</script>
+</body>
+</html>
